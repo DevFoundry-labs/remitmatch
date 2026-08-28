@@ -1,0 +1,15 @@
+node_modules
+**/node_modules
+**/dist
+**/build
+**/*.tsbuildinfo
+**/coverage
+.git
+.github
+.dev
+GATES.md
+FINAL-COMPLETION-REPORT.md
+**/*.db
+**/*.db-journal
+**/.env
+benchmark/results.json

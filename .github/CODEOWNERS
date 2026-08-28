@@ -1,0 +1,6 @@
+# Default owners for everything in the repo.
+* @DevFoundry-labs
+
+# Finance-critical domain — require extra care on changes here.
+/packages/core/ @DevFoundry-labs
+/apps/api/src/services/ @DevFoundry-labs

@@ -1,0 +1,31 @@
+# Local production-like evaluation of the RemitMatch API.
+#
+# This runs the API on SQLite in a persistent volume — the simplest fully-working setup. For a
+# real production deployment use PostgreSQL, TLS, and secure cookies (see docs/deployment.md).
+# Build the web client separately (`npm run build -w @remitmatch/web`) and serve apps/web/dist
+# behind your reverse proxy.
+#
+# Provide SESSION_SECRET in the environment, e.g.:
+#   SESSION_SECRET=$(node -e "console.log(require('crypto').randomBytes(32).toString('hex'))") docker compose up --build
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: "file:/data/remitmatch.db"
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET to a 32+ char secret}
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "4000"
+      COOKIE_SECURE: "false"
+      CORS_ORIGIN: "http://localhost:8080"
+    ports:
+      - "4000:4000"
+    volumes:
+      - remitmatch-data:/data
+    restart: unless-stopped
+
+volumes:
+  remitmatch-data:
