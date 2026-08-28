@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use RemitMatch in your work, please cite it as below."
+title: "RemitMatch"
+abstract: >-
+  RemitMatch turns bank transactions and messy remittance advice into explainable,
+  accountant-approved invoice allocations, leaving only genuine exceptions for people to resolve.
+type: software
+version: 3.0.0
+date-released: "2026-08-28"
+license: MIT
+repository-code: "https://github.com/DevFoundry-labs/remitmatch"
+authors:
+  - name: "DevFoundry-labs"
+keywords:
+  - accounts-receivable
+  - cash-application
+  - invoice-matching
+  - remittance
+  - finops
+  - workflow-automation
