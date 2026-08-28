@@ -1,0 +1,385 @@
+// RemitMatch data model.
+//
+// Provider is SQLite so the whole product runs and tests with zero external services on any
+// machine (and in CI). PostgreSQL is the recommended production database: switch the
+// `provider` to "postgresql" and point DATABASE_URL at your cluster. The schema avoids
+// SQLite-only features so that migration is a datasource change, not a rewrite. Money is
+// stored as BigInt minor units + an ISO currency string — never a float.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id             String   @id @default(uuid())
+  name           String
+  defaultCurrency String  @default("USD")
+  createdAt      DateTime @default(now())
+
+  memberships    Membership[]
+  customers      Customer[]
+  invoices       Invoice[]
+  payments       Payment[]
+  importBatches  ImportBatch[]
+  policies       MatchingPolicy[]
+  exceptions     Exception[]
+  exportBatches  ExportBatch[]
+  auditEvents    AuditEvent[]
+  idempotencyKeys IdempotencyKey[]
+  jobs           Job[]
+}
+
+model User {
+  id           String       @id @default(uuid())
+  email        String       @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime     @default(now())
+
+  memberships  Membership[]
+  sessions     Session[]
+}
+
+// Role is one of: admin | accountant | reviewer | auditor (validated in the app layer;
+// SQLite has no native enums).
+model Membership {
+  id     String @id @default(uuid())
+  userId String
+  orgId  String
+  role   String
+
+  user User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  org  Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, orgId])
+  @@index([orgId])
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Customer {
+  id        String   @id @default(uuid())
+  orgId     String
+  name      String
+  createdAt DateTime @default(now())
+
+  org      Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  aliases  PayerAlias[]
+  invoices Invoice[]
+
+  @@index([orgId])
+}
+
+model PayerAlias {
+  id         String @id @default(uuid())
+  orgId      String
+  customerId String
+  alias      String
+  normalized String
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, normalized])
+}
+
+model Invoice {
+  id             String   @id @default(uuid())
+  orgId          String
+  customerId     String?
+  reference      String
+  normalizedRef  String
+  currency       String
+  amountMinor    BigInt
+  outstandingMinor BigInt
+  issueDate      String?
+  dueDate        String?
+  status         String   @default("open")
+  externalId     String? // stable source identifier for idempotent re-import
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  version        Int      @default(0)
+
+  org      Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  customer Customer?    @relation(fields: [customerId], references: [id])
+  lines    AllocationLine[]
+
+  @@unique([orgId, externalId])
+  @@index([orgId, normalizedRef])
+}
+
+model Payment {
+  id             String   @id @default(uuid())
+  orgId          String
+  payerName      String
+  currency       String
+  amountMinor    BigInt
+  valueDate      String?
+  bankReference  String?
+  statedCustomerId String?
+  externalId     String?
+  status         String   @default("imported") // imported|matched|review|approved|exported|exception
+  matchState     String   @default("pending")  // pending|matched|no_match
+  lastMatchJson  String   @default("{}") // snapshot of the last MatchResult for the workbench
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  version        Int      @default(0)
+
+  org             Organization      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  remittanceLines RemittanceLine[]
+  allocation      Allocation?
+  exceptions      Exception[]
+
+  @@unique([orgId, externalId])
+  @@index([orgId, status])
+}
+
+model RemittanceLine {
+  id          String  @id @default(uuid())
+  orgId       String
+  paymentId   String
+  reference   String?
+  amountMinor BigInt?
+  note        String?
+
+  payment Payment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  @@index([paymentId])
+}
+
+model ImportBatch {
+  id        String   @id @default(uuid())
+  orgId     String
+  kind      String // payments|invoices|customers|remittance
+  filename  String
+  digest    String
+  status    String   @default("completed") // pending|completed|failed
+  rowCount  Int      @default(0)
+  errorCount Int     @default(0)
+  createdById String?
+  createdAt DateTime @default(now())
+
+  org  Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  rows ImportRow[]
+
+  @@unique([orgId, digest])
+  @@index([orgId, kind])
+}
+
+model ImportRow {
+  id        String  @id @default(uuid())
+  batchId   String
+  rowNumber Int
+  ok        Boolean
+  message   String?
+
+  batch ImportBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@index([batchId])
+}
+
+model MatchingPolicy {
+  id                    String  @id @default(uuid())
+  orgId                 String
+  version               Int
+  feeToleranceMinor     BigInt  @default(0)
+  shortfallToleranceMinor BigInt @default(500)
+  maxSubsetInvoices     Int     @default(18)
+  segregationOfDuties   Boolean @default(true)
+  active                Boolean @default(true)
+  createdAt             DateTime @default(now())
+
+  org Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@unique([orgId, version])
+  @@index([orgId, active])
+}
+
+model Allocation {
+  id                String   @id @default(uuid())
+  orgId             String
+  paymentId         String   @unique
+  currentRevisionId String?
+  createdAt         DateTime @default(now())
+
+  payment   Payment              @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  revisions AllocationRevision[]
+
+  @@index([orgId])
+}
+
+model AllocationRevision {
+  id             String   @id @default(uuid())
+  orgId          String
+  allocationId   String
+  revisionNumber Int
+  digest         String
+  residualMinor  BigInt
+  residualType   String
+  confidence     String
+  strategy       String?
+  evidenceJson   String   @default("[]")
+  createdById    String?
+  createdAt      DateTime @default(now())
+
+  allocation Allocation      @relation(fields: [allocationId], references: [id], onDelete: Cascade)
+  lines      AllocationLine[]
+  approval   Approval?
+  exportItems ExportItem[]
+
+  @@unique([allocationId, revisionNumber])
+  @@index([orgId])
+}
+
+model AllocationLine {
+  id          String @id @default(uuid())
+  revisionId  String
+  invoiceId   String
+  amountMinor BigInt
+
+  revision AllocationRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  invoice  Invoice            @relation(fields: [invoiceId], references: [id])
+
+  @@index([revisionId])
+}
+
+model Approval {
+  id            String   @id @default(uuid())
+  orgId         String
+  revisionId    String   @unique
+  digest        String
+  policyVersion Int
+  approvedById  String
+  approvedAt    DateTime @default(now())
+
+  revision AllocationRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+
+  @@index([orgId])
+}
+
+model ExportBatch {
+  id          String   @id @default(uuid())
+  orgId       String
+  name        String
+  format      String // csv|json
+  digest      String
+  status      String   @default("completed")
+  itemCount   Int      @default(0)
+  createdById String?
+  idempotencyKey String?
+  createdAt   DateTime @default(now())
+
+  org   Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  items ExportItem[]
+
+  @@index([orgId])
+}
+
+model ExportItem {
+  id            String @id @default(uuid())
+  exportBatchId String
+  revisionId    String
+
+  batch    ExportBatch        @relation(fields: [exportBatchId], references: [id], onDelete: Cascade)
+  revision AllocationRevision @relation(fields: [revisionId], references: [id])
+
+  @@index([exportBatchId])
+}
+
+model Exception {
+  id         String   @id @default(uuid())
+  orgId      String
+  paymentId  String?
+  code       String
+  severity   String   @default("medium")
+  reason     String
+  status     String   @default("open") // open|in_progress|resolved|wont_fix
+  ownerId    String?
+  dueAt      DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  org     Organization    @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  payment Payment?        @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  notes   ExceptionNote[]
+
+  @@index([orgId, status])
+}
+
+model ExceptionNote {
+  id          String   @id @default(uuid())
+  exceptionId String
+  authorId    String?
+  body        String
+  createdAt   DateTime @default(now())
+
+  exception Exception @relation(fields: [exceptionId], references: [id], onDelete: Cascade)
+
+  @@index([exceptionId])
+}
+
+// Append-only, tamper-evident audit chain. Each event stores the hash of the previous
+// event for its org, so any deletion or edit breaks the chain and is detectable.
+model AuditEvent {
+  id         String   @id @default(uuid())
+  orgId      String
+  seq        Int
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  dataJson   String   @default("{}")
+  prevHash   String
+  hash       String
+  createdAt  DateTime @default(now())
+
+  org Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@unique([orgId, seq])
+  @@index([orgId])
+}
+
+model IdempotencyKey {
+  id        String   @id @default(uuid())
+  orgId     String
+  scope     String
+  key       String
+  resultRef String?
+  createdAt DateTime @default(now())
+
+  org Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@unique([orgId, scope, key])
+}
+
+model Job {
+  id         String   @id @default(uuid())
+  orgId      String
+  type       String // match_payment|export_batch
+  status     String   @default("queued") // queued|running|succeeded|failed|dead
+  attempts   Int      @default(0)
+  maxAttempts Int     @default(3)
+  payloadJson String  @default("{}")
+  lastError  String?
+  runAfter   DateTime @default(now())
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  org Organization @relation(fields: [orgId], references: [id], onDelete: Cascade)
+
+  @@index([orgId, status])
+}
