@@ -1,0 +1,492 @@
+{
+  "version": "1.0.0",
+  "payments": {
+    "PAY-5001": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1001"
+      ]
+    },
+    "PAY-5002": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1012"
+      ]
+    },
+    "PAY-5003": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1023"
+      ]
+    },
+    "PAY-5004": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1034"
+      ]
+    },
+    "PAY-5005": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1045"
+      ]
+    },
+    "PAY-5006": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1056"
+      ]
+    },
+    "PAY-5007": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1067"
+      ]
+    },
+    "PAY-5008": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1078"
+      ]
+    },
+    "PAY-5009": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1089"
+      ]
+    },
+    "PAY-5010": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1100"
+      ]
+    },
+    "PAY-5011": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1101"
+      ]
+    },
+    "PAY-5012": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1112"
+      ]
+    },
+    "PAY-5013": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1003"
+      ]
+    },
+    "PAY-5014": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1014"
+      ]
+    },
+    "PAY-5015": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1025"
+      ]
+    },
+    "PAY-5016": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1036"
+      ]
+    },
+    "PAY-5017": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1047"
+      ]
+    },
+    "PAY-5018": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1058"
+      ]
+    },
+    "PAY-5019": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1069"
+      ]
+    },
+    "PAY-5020": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1080"
+      ]
+    },
+    "PAY-5021": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1081"
+      ]
+    },
+    "PAY-5022": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1092"
+      ]
+    },
+    "PAY-5023": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1103"
+      ]
+    },
+    "PAY-5024": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1114"
+      ]
+    },
+    "PAY-5025": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1005"
+      ]
+    },
+    "PAY-5026": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1016"
+      ]
+    },
+    "PAY-5027": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1027"
+      ]
+    },
+    "PAY-5028": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1038"
+      ]
+    },
+    "PAY-5029": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1049"
+      ]
+    },
+    "PAY-5030": {
+      "kind": "one_to_one",
+      "invoiceRefs": [
+        "INV-1060"
+      ]
+    },
+    "PAY-5031": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1001",
+        "INV-1002"
+      ]
+    },
+    "PAY-5032": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1011",
+        "INV-1012"
+      ]
+    },
+    "PAY-5033": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1021",
+        "INV-1022"
+      ]
+    },
+    "PAY-5034": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1031",
+        "INV-1032"
+      ]
+    },
+    "PAY-5035": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1041",
+        "INV-1042"
+      ]
+    },
+    "PAY-5036": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1051",
+        "INV-1052"
+      ]
+    },
+    "PAY-5037": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1061",
+        "INV-1062"
+      ]
+    },
+    "PAY-5038": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1071",
+        "INV-1072"
+      ]
+    },
+    "PAY-5039": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1081",
+        "INV-1082"
+      ]
+    },
+    "PAY-5040": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1091",
+        "INV-1092"
+      ]
+    },
+    "PAY-5041": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1101",
+        "INV-1102"
+      ]
+    },
+    "PAY-5042": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1111",
+        "INV-1112"
+      ]
+    },
+    "PAY-5043": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1001",
+        "INV-1002"
+      ]
+    },
+    "PAY-5044": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1011",
+        "INV-1012"
+      ]
+    },
+    "PAY-5045": {
+      "kind": "one_to_many",
+      "invoiceRefs": [
+        "INV-1021",
+        "INV-1022"
+      ]
+    },
+    "PAY-5046": {
+      "kind": "unique_amount",
+      "invoiceRefs": [
+        "INV-1035"
+      ]
+    },
+    "PAY-5047": {
+      "kind": "unique_amount",
+      "invoiceRefs": [
+        "INV-1046"
+      ]
+    },
+    "PAY-5048": {
+      "kind": "unique_amount",
+      "invoiceRefs": [
+        "INV-1057"
+      ]
+    },
+    "PAY-5049": {
+      "kind": "unique_amount",
+      "invoiceRefs": [
+        "INV-1068"
+      ]
+    },
+    "PAY-5050": {
+      "kind": "unique_amount",
+      "invoiceRefs": [
+        "INV-1079"
+      ]
+    },
+    "PAY-5051": {
+      "kind": "unique_amount",
+      "invoiceRefs": [
+        "INV-1090"
+      ]
+    },
+    "PAY-5052": {
+      "kind": "unique_amount",
+      "invoiceRefs": [
+        "INV-1091"
+      ]
+    },
+    "PAY-5053": {
+      "kind": "unique_amount",
+      "invoiceRefs": [
+        "INV-1102"
+      ]
+    },
+    "PAY-5054": {
+      "kind": "partial",
+      "invoiceRefs": [
+        "INV-1013"
+      ]
+    },
+    "PAY-5055": {
+      "kind": "partial",
+      "invoiceRefs": [
+        "INV-1024"
+      ]
+    },
+    "PAY-5056": {
+      "kind": "partial",
+      "invoiceRefs": [
+        "INV-1035"
+      ]
+    },
+    "PAY-5057": {
+      "kind": "partial",
+      "invoiceRefs": [
+        "INV-1046"
+      ]
+    },
+    "PAY-5058": {
+      "kind": "partial",
+      "invoiceRefs": [
+        "INV-1057"
+      ]
+    },
+    "PAY-5059": {
+      "kind": "partial",
+      "invoiceRefs": [
+        "INV-1068"
+      ]
+    },
+    "PAY-5060": {
+      "kind": "partial",
+      "invoiceRefs": [
+        "INV-1079"
+      ]
+    },
+    "PAY-5061": {
+      "kind": "partial",
+      "invoiceRefs": [
+        "INV-1090"
+      ]
+    },
+    "PAY-5062": {
+      "kind": "fee_deduction",
+      "invoiceRefs": [
+        "INV-1066"
+      ]
+    },
+    "PAY-5063": {
+      "kind": "fee_deduction",
+      "invoiceRefs": [
+        "INV-1077"
+      ]
+    },
+    "PAY-5064": {
+      "kind": "fee_deduction",
+      "invoiceRefs": [
+        "INV-1088"
+      ]
+    },
+    "PAY-5065": {
+      "kind": "fee_deduction",
+      "invoiceRefs": [
+        "INV-1099"
+      ]
+    },
+    "PAY-5066": {
+      "kind": "fee_deduction",
+      "invoiceRefs": [
+        "INV-1110"
+      ]
+    },
+    "PAY-5067": {
+      "kind": "fee_deduction",
+      "invoiceRefs": [
+        "INV-1111"
+      ]
+    },
+    "PAY-5068": {
+      "kind": "overpayment",
+      "invoiceRefs": [
+        "INV-1052"
+      ]
+    },
+    "PAY-5069": {
+      "kind": "overpayment",
+      "invoiceRefs": [
+        "INV-1063"
+      ]
+    },
+    "PAY-5070": {
+      "kind": "overpayment",
+      "invoiceRefs": [
+        "INV-1074"
+      ]
+    },
+    "PAY-5071": {
+      "kind": "overpayment",
+      "invoiceRefs": [
+        "INV-1085"
+      ]
+    },
+    "PAY-5072": {
+      "kind": "overpayment",
+      "invoiceRefs": [
+        "INV-1096"
+      ]
+    },
+    "PAY-5073": {
+      "kind": "exception",
+      "exceptionCode": "unknown_payer"
+    },
+    "PAY-5074": {
+      "kind": "exception",
+      "exceptionCode": "unknown_payer"
+    },
+    "PAY-5075": {
+      "kind": "exception",
+      "exceptionCode": "unknown_payer"
+    },
+    "PAY-5076": {
+      "kind": "exception",
+      "exceptionCode": "unknown_payer"
+    },
+    "PAY-5077": {
+      "kind": "exception",
+      "exceptionCode": "unknown_payer"
+    },
+    "PAY-5078": {
+      "kind": "exception",
+      "exceptionCode": "currency_mismatch"
+    },
+    "PAY-5079": {
+      "kind": "exception",
+      "exceptionCode": "currency_mismatch"
+    },
+    "PAY-5080": {
+      "kind": "exception",
+      "exceptionCode": "currency_mismatch"
+    },
+    "PAY-5081": {
+      "kind": "exception",
+      "exceptionCode": "ambiguous_allocation"
+    },
+    "PAY-5082": {
+      "kind": "exception",
+      "exceptionCode": "ambiguous_allocation"
+    }
+  }
+}
